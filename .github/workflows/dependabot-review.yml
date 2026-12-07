@@ -1,0 +1,21 @@
+# Asks Jesper to review every Dependabot PR. Dependabot keeps the PR up to date; nothing merges by
+# itself. pull_request_target runs this file from the base branch and never checks out the PR's code.
+name: Dependabot review
+
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  request-review:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh pr edit "$PR" --repo "$REPO" --add-reviewer yepzdk
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
