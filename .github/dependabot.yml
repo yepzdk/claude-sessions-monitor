@@ -1,0 +1,20 @@
+# Dependabot opens no version-update PRs for packages. Security fixes come grouped, one PR per
+# ecosystem, as soon as an advisory appears. Base images get patch and digest updates, one PR
+# per ecosystem, on Mondays. Minor and major versions are a deliberate change by hand.
+# Dependabot keeps its PRs up to date; .github/workflows/dependabot-review.yml asks Jesper to
+# review them, and nothing merges by itself.
+version: 2
+updates:
+  # gomod: no version updates (limit 0); every security fix in one PR.
+  - package-ecosystem: gomod
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "04:00"
+      timezone: Europe/Copenhagen
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
